@@ -29,8 +29,11 @@ def polish_answer(raw_answer: str, question: str, context: str) -> str:
             f"Rapikan jawaban ini:"
         )
         
+        print(f"[Groq] Memanggil API dengan pertanyaan: {question[:50]}")
+        print(f"[Groq] Raw answer input: {raw_answer}")
+        
         completion = client.chat.completions.create(
-            model="llama3-8b-8192",
+            model="llama-3.1-8b-instant",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
@@ -42,6 +45,9 @@ def polish_answer(raw_answer: str, question: str, context: str) -> str:
             stop=None,
         )
         
-        return completion.choices[0].message.content.strip()
+        result = completion.choices[0].message.content.strip()
+        print(f"[Groq] Hasil polish: {result[:100]}")
+        return result
     except Exception as e:
+        print(f"[Groq ERROR] {type(e).__name__}: {e}")
         return raw_answer

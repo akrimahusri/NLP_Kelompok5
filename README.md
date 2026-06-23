@@ -1,3 +1,4 @@
+
 # 🕌 Chatbot Wisata Aceh
 
 Sistem Tanya Jawab (Question Answering) Otomatis berbahasa Indonesia yang dapat menjawab pertanyaan seputar wisata di provinsi Aceh. Proyek ini membandingkan 3 buah pendekatan: **IndoBERT**, **XLM-R**, dan **TF-IDF + BM25**. Selain itu, sistem menggunakan LLM Llama3 (melalui Groq API) untuk merapikan hasil jawaban dari IndoBERT agar lebih interaktif dan ramah bagi pengguna.
